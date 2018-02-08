@@ -1,3 +1,3 @@
-Welcome to the faq wiki!
+Contents:
 
-[Tezos Technical FAQ](Tezos-Technical-FAQ)
+* [Tezos Technical FAQ](Tezos-Technical-FAQ)
