@@ -1,0 +1,21 @@
+# Tezos Technical FAQ (unofficial)
+This document addresses frequently asked technical questions about Tezos. It is unofficial, meaning that it is created by Tezos community members and not officially endorsed by core developers. It’s a best effort but will certainly have mistakes. Use at your own risk. The authors disavow any liability for damages resulting from relying on the information here. Corrections and additions to this document are most welcome.
+## How can I get started using the Tezos alphanet?
+See the instructions at http://doc.tzalpha.net/introduction/alphanet.html
+## The log messages often report “too few connections”; is that a problem?
+As long as the reported number of connections is greater than 0 (zero) you can ignore those messages. The number of expected connections can be set lower using the `--connections` command line option.
+## My node has been running for a while and still reports zero connections. What should I do?
+This can happen in the alphanet when the default set of peers (the “bootstrap” peers) are not responding. One workaround is to restart the node with some other known-active peers listed. At the bottom of http://ostez.com/#/peers you can find a list of active peers known by one node. You can make those known to your node with command line options like `--peer=18.231.69.61:9732 --peer=195.68.57.134:9732`.  (Don’t use that example literally; it applied only at the time of writing. See the current list of active peers.)
+## Does a baker have to stay online and in service all the time? What is the downside if they do not?
+If a baker is offline when its turn comes up to bake or endorse then it will not earn the reward. 
+
+Also, at the start of a cycle a baker needs to report the nonces it used when baking blocks in the prior cycle; if it’s offline and fails to do so then it loses some of its bond.  [details and verification needed for this answer]
+## Does a baker need to have its secret key online?
+Yes, when the baker service starts the secret key for its identity/account must be online were the service can read it. The secret key is needed for creating signatures used in the baking and endorsing tasks.
+
+## When I restart an alphanet node do I need to “claim baking rights” again?
+No. If you are restarting the node with the same identity that it had before (the normal case when not starting from complete scratch), you do not need to set up delegation again. The delegations are recorded as transactions in the blockchain and persist until another delegation (for the same source) changes them.
+How can I tell whether my node is actually baking?
+First, the baker service must be running; check via `./alphanet.sh status`. When the baker creates a block its log output will include a message with “Injected block”. Similarly the endorser will report “injected endorsement”. However, baking and endorsing rights are granted in proportion to stake (roughly, modulo random selections). Alphanet accounts are given 100,000 ꜩ as an initial balance but that is typically only a small proportion of the total stake held by all accounts and so the chance of being granted the right to bake (and to a lesser extent, endorse) is slim. To obtain more tez, increasing ones stake and thereby ones odds of winning the right to bake, see http://doc.tzalpha.net/introduction/alphanet.html#how-to-obtain-free-tez-from-the-faucet-contract
+## Should I build the node from source or run it from docker?
+Run from docker using the alphanet.sh script. Unless you enjoy building from source and really want to know more and have more control over where things go in the filesystem and enjoy resolving weird dependency problems in Ocaml and OS libraries; then build from source.
