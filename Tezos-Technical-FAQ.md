@@ -1,4 +1,7 @@
-This document addresses frequently asked technical questions about Tezos. It is **unofficial**, meaning that it is created by Tezos community members and is not officially endorsed by core developers. It’s a best effort but will certainly have mistakes. Use at your own risk. The authors disavow any liability for damages resulting from relying on the information here. Corrections and additions to this document are most welcome.
+This document addresses frequently asked technical questions about Tezos.
+The may be particularly useful to those planning to run a baker.
+It is **unofficial**, meaning that it is created by Tezos community members and is not endorsed by the core developers. 
+
 ## How can I get started using the Tezos alphanet?
 See the instructions at http://doc.tzalpha.net/introduction/alphanet.html
 ## The log messages often report “too few connections”; is that a problem?
@@ -18,3 +21,6 @@ How can I tell whether my node is actually baking?
 First, the baker service must be running; check via `./alphanet.sh status`. When the baker creates a block its log output will include a message with “Injected block”. Similarly the endorser will report “injected endorsement”. However, baking and endorsing rights are granted in proportion to stake (roughly, modulo random selections). Alphanet accounts are given 100,000 ꜩ as an initial balance but that is typically only a small proportion of the total stake held by all accounts and so the chance of being granted the right to bake (and to a lesser extent, endorse) is slim. To obtain more tez, increasing ones stake and thereby ones odds of winning the right to bake, see http://doc.tzalpha.net/introduction/alphanet.html#how-to-obtain-free-tez-from-the-faucet-contract
 ## Should I build the node from source or run it from docker?
 Run from docker using the alphanet.sh script. Unless you enjoy building from source and really want to know more and have more control over where things go in the filesystem and enjoy resolving weird dependency problems in Ocaml and OS libraries; then build from source.
+
+# Disclaimer
+This document is a best effort but will certainly have mistakes. Use at your own risk. The authors disavow any liability for damages resulting from relying on the information here. Corrections and additions to this document are most welcome.
