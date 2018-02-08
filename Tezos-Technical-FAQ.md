@@ -1,5 +1,4 @@
-# Tezos Technical FAQ (unofficial)
-This document addresses frequently asked technical questions about Tezos. It is unofficial, meaning that it is created by Tezos community members and not officially endorsed by core developers. It’s a best effort but will certainly have mistakes. Use at your own risk. The authors disavow any liability for damages resulting from relying on the information here. Corrections and additions to this document are most welcome.
+This document addresses frequently asked technical questions about Tezos. It is **unofficial**, meaning that it is created by Tezos community members and is not officially endorsed by core developers. It’s a best effort but will certainly have mistakes. Use at your own risk. The authors disavow any liability for damages resulting from relying on the information here. Corrections and additions to this document are most welcome.
 ## How can I get started using the Tezos alphanet?
 See the instructions at http://doc.tzalpha.net/introduction/alphanet.html
 ## The log messages often report “too few connections”; is that a problem?
