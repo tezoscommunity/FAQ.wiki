@@ -1,11 +1,11 @@
 # Resources
 
 ## OCaml
-* OCaml Basics - Video tutorials by John Whitington (8 videos)
-* OCaml Basics - Video tutorials by Noureddin Sadawi (33 videos)
-* The OCaml System: Documentation and User's Manual
-* OCaml Code Examples
-* OCaml Books in English/French/German/Italian/Portuguese
+* [OCaml Basics - Video tutorials by John Whitington](https://vimeo.com/user20888710/videos) (8 videos)
+* [OCaml Basics - Video tutorials by Noureddin Sadawi](https://www.youtube.com/watch?v=Gi58t_pgfJY&list=PLea0WJq13cnCef-3KSU3qWFge9OGUlKx1) (33 videos)
+* [The OCaml System: Documentation and User's Manual](http://caml.inria.fr/pub/docs/manual-ocaml/)
+* [OCaml Code Examples](http://ocaml.org/learn/taste.html)
+* [OCaml Books in English/French/German/Italian/Portuguese](http://ocaml.org/learn/books.html)
 
 ## Liquidity
 * Liquidity-lang demo
