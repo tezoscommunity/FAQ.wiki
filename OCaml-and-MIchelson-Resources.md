@@ -8,10 +8,10 @@
 * [OCaml Books in English/French/German/Italian/Portuguese](http://ocaml.org/learn/books.html)
 
 ## Liquidity
-* Liquidity-lang demo
-* Liquidity documentation
-* Liquidity code examples
-* Compiler - Try Liquidity
+* [Liquidity-lang demo](http://www.ocamlpro.com/2018/02/08/liquidity-smart-contract-deploy-live-demo-on-tezos-alphanet-jfla2018/)
+* [Liquidity documentation](https://github.com/OCamlPro/liquidity/blob/master/docs/liquidity.md)
+* [Liquidity code examples](http://github.com/OCamlPro/liquidity/tree/master/tests)
+* [Compiler - Try Liquidity](http://www.liquidity-lang.org/edit/)
 
 ## Tezos
 * Tezos Developer Resources
