@@ -7,7 +7,8 @@ See the instructions at http://doc.tzalpha.net/introduction/alphanet.html
 ## The log messages often report “too few connections”; is that a problem?
 As long as the reported number of connections is greater than 0 (zero) you can ignore those messages. The number of expected connections can be set lower using the `--connections` command line option.
 ## My node has been running for a while and still reports zero connections. What should I do?
-This can happen in the alphanet when the default set of peers (the “bootstrap” peers) are not responding. One workaround is to restart the node with some other known-active peers listed. At the bottom of http://ostez.com/#/peers you can find a list of active peers known by one node. You can make those known to your node with command line options like `--peer=18.231.69.61:9732 --peer=195.68.57.134:9732`.  (Don’t use that example literally; it applied only at the time of writing. See the current list of active peers.)
+This can happen in the alphanet when the default set of peers (the “bootstrap” peers) are not responding. One workaround is to restart the node with some other known-active peers listed. You might find those via some block explorer.
+
 ## Does a baker have to stay online and in service all the time? What is the downside if they do not?
 If a baker is offline when its turn comes up to bake or endorse then it will not earn the reward. 
 
