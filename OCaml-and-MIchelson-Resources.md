@@ -14,11 +14,11 @@
 * [Compiler - Try Liquidity](http://www.liquidity-lang.org/edit/)
 
 ## Tezos
-* Tezos Developer Resources
+* [Tezos Developer Resources](http://doc.tzalpha.net/index.html)
 
 ## Michelson
-* The Michelson Language - Older pdf version
-* Michelson: the language of Smart Contracts in Tezos
+* [The Michelson Language](https://www.michelson-lang.com/) - [(Older pdf version)](https://www.tezos.com/static/papers/language.pdf)
+* [Michelson: the language of Smart Contracts in Tezos](https://gitlab.com/tezos/tezos/blob/alphanet/src/proto/alpha/docs/language.md)
 
 # FAQ
 
