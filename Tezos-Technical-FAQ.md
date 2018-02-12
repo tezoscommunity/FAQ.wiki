@@ -23,5 +23,14 @@ First, the baker service must be running; check via `./alphanet.sh status`. When
 ## Should I build the node from source or run it from docker?
 Run from docker using the alphanet.sh script. Unless you enjoy building from source and really want to know more and have more control over where things go in the filesystem and enjoy resolving weird dependency problems in Ocaml and OS libraries; then build from source.
 
+## The node log is verbose. How can I see just important events like the head being updated?
+
+The `TEZOS_LOG` environment variable controls what is logged. To get quieter output do
+
+    export TEZOS_LOG='* -> notice'
+    ./alphanet.sh restart
+
+(The default value is effectively "* -> info". The possible log levels are these: fatal, error, warning, notice, info, and debug.)
+
 # Disclaimer
 This document is a best effort but will certainly have mistakes. Use at your own risk. The authors disavow any liability for damages resulting from relying on the information here. Corrections and additions to this document are most welcome.
