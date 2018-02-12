@@ -52,6 +52,8 @@ Allow tezos user to run docker
 
 Log out and ssh back in to get the docker group membership.
 
+Test run docker as tezos user, and set up docker service to autostart.
+
     docker run hello-world
 
     sudo systemctl enable docker
@@ -77,16 +79,14 @@ Get the blockchain data:
 
     wget https://www.dropbox.com/s/crfx4guj3hsifji/alphanet-20180211T2048.zip
 
-About 3.4GB. 
-
-Expand downloaded zip.
+It's about 3.4GB. Expand it.
 
     sudo apt-get install unzip
     unzip alphanet-20180211T2048.zip
 
 Remove stub chain data:
 
-    ./alphanet.sh
+    ./alphanet.sh shell
     cd /var/run/tezos/node
     sudo rm -r context store
     exit
@@ -106,3 +106,5 @@ Fix file ownership:
 Try again with bootstrapped chain data:
 
     ./alphanet.sh restart
+
+You should soon see messages like "Current head: BL7j9RXQwAa99J (2018-02-11T20:46:00Z)". The node will continue syncing to the current data from that point.
