@@ -107,4 +107,4 @@ Try again with bootstrapped chain data:
 
     ./alphanet.sh restart
 
-You should soon see messages like "Current head: BL7j9RXQwAa99J (2018-02-11T20:46:00Z)". The node will continue syncing to the current data from that point.
+You should soon see messages like "Current head: BL7j9RXQwAa99J (2018-02-11T20:46:00Z)". The node will continue syncing to the current date from that point.
