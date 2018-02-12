@@ -17,13 +17,12 @@ $ adduser tezos
 $ adduser tezos sudo
 $ /sbin/reboot
 ```
-+ ssh in as tezos user.
+ssh in as tezos user.
 
-+ Install docker-ce.
+## Install docker-ce
+See https://docs.docker.com/install/linux/docker-ce/debian/
 
-    https://docs.docker.com/install/linux/docker-ce/debian/
-
-    sudo apt-get install \
+    $ sudo apt-get install \
 	 apt-transport-https \
 	 ca-certificates \
 	 curl \
@@ -32,20 +31,20 @@ $ /sbin/reboot
 
     $ curl -fsSL https://download.docker.com/linux/$(. /etc/os-release; echo "$ID")/gpg | sudo apt-key add -
 
-    sudo apt-key fingerprint 0EBFCD88
+    $ sudo apt-key fingerprint 0EBFCD88
 
-    sudo add-apt-repository \
+    $ sudo add-apt-repository \
        "deb [arch=amd64] https://download.docker.com/linux/$(. /etc/os-release; echo "$ID") \
        $(lsb_release -cs) \
        stable"
 
-    sudo apt-get update
+    $sudo apt-get update
 
-    sudo apt-get install docker-ce
+    $sudo apt-get install docker-ce
 
-    sudo docker run hello-world
+    $sudo docker run hello-world
 
-+ Allow tezos user to run docker
+Allow tezos user to run docker
 
     sudo groupadd docker
 
@@ -57,9 +56,9 @@ Log out and ssh back in to get the docker group membership.
 
     sudo systemctl enable docker
 
-+ install alphanet script
+## Install alphanet script and run briefly
 
-    See http://doc.tzalpha.net/introduction/alphanet.html
+See http://doc.tzalpha.net/introduction/alphanet.html
 
     wget https://raw.githubusercontent.com/tezos/tezos/alphanet/scripts/alphanet.sh
     chmod a+x alphanet.sh
@@ -72,15 +71,16 @@ Hit ^C. Stop the node.
 
     ./alphanet.sh node stop
 
+## Download and install checkpoint copy of blockchain data
+
 Get the blockchain data:
 
-    wget https://www.dropbox.com/s/crfx4guj3hsifji/alphanet-20180211T2048.zip?dl=0  
+    wget https://www.dropbox.com/s/crfx4guj3hsifji/alphanet-20180211T2048.zip
 
 About 3.4GB. 
 
-Expand downloaded zip (renaming to fix bad suffix):
+Expand downloaded zip.
 
-    mv alphanet-20180211T2048.zip\?dl\=0 alphanet-20180211T2048.zip
     sudo apt-get install unzip
     unzip alphanet-20180211T2048.zip
 
@@ -90,7 +90,6 @@ Remove stub chain data:
     cd /var/run/tezos/node
     sudo rm -r context store
     exit
-
 
 Copy in the downloaded chain data:
 
@@ -107,4 +106,3 @@ Fix file ownership:
 Try again with bootstrapped chain data:
 
     ./alphanet.sh restart
-
