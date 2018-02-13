@@ -73,6 +73,8 @@ Hit ^C. Stop the node.
 
     ./alphanet.sh node stop
 
+Note that we stopped just the node service above, leaving the container running so that we can copy in the data.
+
 ## Download and install checkpoint copy of blockchain data
 
 Get the blockchain data:
