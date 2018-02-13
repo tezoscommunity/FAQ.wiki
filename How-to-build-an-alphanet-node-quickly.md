@@ -79,7 +79,7 @@ Get the blockchain data:
 
     wget https://www.dropbox.com/s/crfx4guj3hsifji/alphanet-20180211T2048.zip
 
-It's about 3.4GB. Expand it.
+It's about 3.4GB. Expand it. (Note that you could also copy the `context` and `store` data directly from another node if you have such access.)
 
     sudo apt-get install unzip
     unzip alphanet-20180211T2048.zip
@@ -108,3 +108,7 @@ Try again with bootstrapped chain data:
     ./alphanet.sh restart
 
 You should soon see messages like "Current head: BL7j9RXQwAa99J (2018-02-11T20:46:00Z)". The node will continue syncing to the current date from that point.
+
+After copying the node data into the container you will probably want to remove it from the server.
+
+    rm -r alphanet-20180211T2048.zip context store
