@@ -32,14 +32,9 @@ The `TEZOS_LOG` environment variable controls what is logged. To get quieter out
 
 (The default value is effectively "* -> info". The possible log levels are these: fatal, error, warning, notice, info, and debug.)
 
-## My node is crashing with error messages about "Too many open files" or "Unix.EMFILE". What to do?
+## My compiled node is crashing with error messages about "Too many open files" or "Unix.EMFILE". What to do?
 
-Increase the number of open files allowed by running `ulimit -n 2048` from the shell before running alphanet.sh.  For example:
-
-    ulimit -n 2048
-    ./alphanet.sh restart
-
-The default maximum of 1024 open files in Debian (and others) is not currently enough for tezos-node.
+Increase the number of open files allowed by running `ulimit -n 2048` from the shell before running tezos-node.  For example. The default maximum of 1024 open files in Debian (and others) is not currently enough for tezos-node in some circumstances.
 
 # Disclaimer
 This document is a best effort but will certainly have mistakes. Use at your own risk. The authors disavow any liability for damages resulting from relying on the information here. Corrections and additions to this document are most welcome.
