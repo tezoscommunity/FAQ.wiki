@@ -36,5 +36,23 @@ The `TEZOS_LOG` environment variable controls what is logged. To get quieter out
 
 Increase the number of open files allowed by running `ulimit -n 2048` from the shell before running tezos-node.  For example. The default maximum of 1024 open files in Debian (and others) is not currently enough for tezos-node in some circumstances.
 
+## Why is tezos-client failing with a "Connection refused" error?
+The troublesome case looks like this example:
+
+```
+$ ./tezos-client network stat
+Ignored error:
+  Failed to acquire the protocol version from the node
+  Cannot contact RPC server: Connection refused
+Fatal error:
+  Cannot contact RPC server: Connection refused
+```
+
+For a compiled (i.e, non-docker) tezos-client to connect to tezos-node the node process must be started with the RPC port (8732) enabled for at least local access.
+
+    ./tezos-node --rpc-addr 127.0.0.1
+
+Note that, for some reason, `localhost` does not work in the above. Also, using `*` instead of 127.0.0.1 will allow access from anywhere (if the server firewall also allows it).
+
 # Disclaimer
 This document is a best effort but will certainly have mistakes. Use at your own risk. The authors disavow any liability for damages resulting from relying on the information here. Corrections and additions to this document are most welcome.
