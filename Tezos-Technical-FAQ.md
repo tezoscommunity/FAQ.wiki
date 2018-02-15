@@ -1,6 +1,11 @@
 This document addresses frequently asked technical questions about Tezos.
 The may be particularly useful to those planning to run a baker.
-It is **unofficial**, meaning that it is created by Tezos community members and is not endorsed by the core developers. 
+It is **unofficial**, meaning that it is created by Tezos community members and is not endorsed by the core developers.
+
+## Where is the official Tezos documentation?
+
+* [doc.tzalpha.net](http://doc.tzalpha.net/): Tezos Developer Resources
+* [README for tezos repo at github (alphanet branch)](https://github.com/tezos/tezos/blob/alphanet/README.md)
 
 ## How can I get started using the Tezos alphanet?
 See the instructions at http://doc.tzalpha.net/introduction/alphanet.html
