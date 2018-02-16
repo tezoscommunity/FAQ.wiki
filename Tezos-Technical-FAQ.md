@@ -59,5 +59,19 @@ For a compiled (i.e, non-docker) tezos-client to connect to tezos-node the node 
 
 Note that, for some reason, `localhost` does not work in the above. Also, using `*` instead of 127.0.0.1 will allow access from anywhere (if the server firewall also allows it).
 
+## Why is "client get balance for my_account" failing with a 404 (not found) error?
+
+That is a known glitch in the alphanet. See https://github.com/tezos/tezos/tree/alphanet#missing-account-my_account for steps to work around the problem by recreating the "my_account" account.
+
+Here is what the typical symptom looks like in full:
+
+```
+./alphanet.sh client get balance for my_account
+Fatal error:
+RPC Request failed:
+Path: http://127.0.0.1:8732/blocks/prevalidation/proto/context/contracts/TZ1bNXojBsrR14T6Ep3UEdEj2TDH3cJSqdQ1/balance
+HTTP status: 404 (Not Found)
+```
+
 # Disclaimer
 This document is a best effort but will certainly have mistakes. Use at your own risk. The authors disavow any liability for damages resulting from relying on the information here. Corrections and additions to this document are most welcome.
