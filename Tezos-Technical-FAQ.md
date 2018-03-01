@@ -7,6 +7,12 @@ It is **unofficial**, meaning that it is created by Tezos community members and 
 * [doc.tzalpha.net](http://doc.tzalpha.net/): Tezos Developer Resources
 * [README for tezos repo at github (alphanet branch)](https://github.com/tezos/tezos/blob/alphanet/README.md)
 
+## Where can I ask questions?
+
+The `#tezos` channel at freenode IRC is the main place for technical chat.
+That channel can also be accessed via Riot at the [#freenode_#tezos room](https://riot.im/app/#/room/#freenode_#tezos:matrix.org)
+(a.k.a. "#tezos") that is bridged there.
+
 ## How can I get started using the Tezos alphanet?
 See the instructions at http://doc.tzalpha.net/introduction/alphanet.html
 ## The log messages often report “too few connections”; is that a problem?
