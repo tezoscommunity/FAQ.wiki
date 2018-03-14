@@ -23,11 +23,10 @@ wget https://raw.github.com/ocaml/opam/master/shell/opam_installer.sh -O - | sh 
 opam switch "tezos" --alias-of 4.06.1
 eval `opam config env`
 ```
-Get the zeronet source code and apply patch.
+Get the zeronet source code.
 ```
 git clone -b zeronet https://gitlab.com/tezos/tezos.git
 cd tezos
-sh ./scripts/apply_patch.sh zeronet
 
 ```
 Install jbuilder tool.
@@ -40,3 +39,15 @@ Compile it.
 make build-deps
 make
 ```
+
+Configure the node identity.
+```
+./tezos-node identity generate 24.
+```
+
+Run the node.
+```
+./tezos-node run --rpc_addr :8732
+```
+
+
