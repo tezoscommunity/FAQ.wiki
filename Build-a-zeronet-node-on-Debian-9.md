@@ -8,8 +8,8 @@ apt-get upgrade -y
 Create a user account for building and running tezos.
 ```
 adduser tezos
-$ adduser tezos sudo
-$ su - tezos
+adduser tezos sudo
+su - tezos
 ```
 
 Install debian packages needed to start building tezos binaries.  The actual build scripts will install more packages.
@@ -23,12 +23,14 @@ wget https://raw.github.com/ocaml/opam/master/shell/opam_installer.sh -O - | sh 
 opam switch "tezos" --alias-of 4.06.1
 eval `opam config env`
 ```
-Get the zeronet source code.
+Get the zeronet source code and apply patch.
 ```
 git clone -b zeronet https://gitlab.com/tezos/tezos.git
 cd tezos
+sh ./scripts/apply_patch.sh zeronet
 
 ```
+Install jbuilder tool.
 ```
 opam pin add jbuilder 1.0+beta17
 ```
