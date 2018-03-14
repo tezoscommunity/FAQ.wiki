@@ -14,7 +14,7 @@ $ su - tezos
 
 Install debian packages needed to start building tezos binaries.  The actual build scripts will install more packages.
 ```
-sudo apt-get install -y patch unzip make gcc m4 git g++
+sudo apt-get install -y patch unzip make gcc m4 git g++ aspcud
 ```
 
 Install OPAM utility needed to build the OCaml code.
@@ -25,8 +25,12 @@ eval `opam config env`
 ```
 Get the zeronet source code.
 ```
-git clone -b zeronet git@gitlab.com:tezos/tezos.git
+git clone -b zeronet https://gitlab.com/tezos/tezos.git
 cd tezos
+
+```
+```
+opam pin add jbuilder 1.0+beta17
 ```
 
 Compile it.
