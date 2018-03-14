@@ -31,7 +31,7 @@ cd tezos
 ```
 Install jbuilder tool.
 ```
-opam pin add jbuilder 1.0+beta17
+opam pin add jbuilder 1.0+beta18
 ```
 
 Compile it.
