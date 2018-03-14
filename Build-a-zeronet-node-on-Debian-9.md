@@ -12,7 +12,7 @@ $ adduser tezos sudo
 $ su - tezos
 ```
 
-Install debian packages needed to starting building tezos binaries.  The actual build scripts will install more packages.
+Install debian packages needed to start building tezos binaries.  The actual build scripts will install more packages.
 ```
 sudo apt-get install -y patch unzip make gcc m4 git g++
 ```
@@ -23,4 +23,14 @@ wget https://raw.github.com/ocaml/opam/master/shell/opam_installer.sh -O - | sh 
 opam switch "tezos" --alias-of 4.06.1
 eval `opam config env`
 ```
+Get the zeronet source code.
+```
+git clone -b zeronet git@gitlab.com:tezos/tezos.git
+cd tezos
+```
 
+Compile it.
+```
+make build-deps
+make
+```
