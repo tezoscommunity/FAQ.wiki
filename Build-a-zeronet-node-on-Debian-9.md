@@ -1,6 +1,6 @@
 Login to new Debian 9 system and update its base packages.
 ```
-ssh root@173.255.xxx.xxx
+ssh root@192.155.xxx.xxx
 apt-get update
 apt-get upgrade -y
 ```
