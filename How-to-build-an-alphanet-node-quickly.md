@@ -83,6 +83,8 @@ Get the blockchain data:
 
 It's about 3.4GB. Expand it. (Note that you could also copy the `context` and `store` data directly from another node if you have such access.)
 
+[Update, 2018-03-15: A newer copy of the alphanet data is available at https://www.dropbox.com/s/o0s620clu60tbt6/alphanet-20180315.zip. It is about 6GB.]
+
     sudo apt-get install unzip
     unzip alphanet-20180211T2048.zip
 
