@@ -45,7 +45,7 @@ Configure the node identity.
 ./tezos-node identity generate 24.
 ```
 
-Run the node. (I like to run the node inside a `screen(1)` session so that the process persists (in the foreground without nohup) and I can detach and come back to it later in another ssh session.)
+Run the node. (I also like to run the node inside a `screen(1)` session (without `nohup` or `&`) so that the process persists in the foreground and I can detach and come back to it later in another ssh session.)
 ```
 nohup ./tezos-node run --rpc-addr :8732 --connections 10 &
 ```
