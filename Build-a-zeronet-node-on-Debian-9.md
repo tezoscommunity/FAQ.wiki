@@ -17,25 +17,30 @@ Install debian packages needed to start building tezos binaries.  The actual bui
 sudo apt-get install -y patch unzip make gcc m4 git g++ aspcud
 ```
 
-Install OPAM utility needed to build the OCaml code.
+Install OPAM utility needed to build the OCaml code. (The 2.0.0~rc version of opam seems to work better than the stable default of 1.2.2, so we install that.)
+
 ```
-wget https://raw.github.com/ocaml/opam/master/shell/opam_installer.sh -O - | sh -s /usr/local/bin
-opam switch "tezos" --alias-of 4.06.1
-eval `opam config env`
+wget https://github.com/ocaml/opam/releases/download/2.0.0-rc/opam-2.0.0-rc-x86_64-linux
+sudo mv opam-2.0.0-rc-x86_64-linux /usr/local/bin/opam
+sudo chmod a+x /usr/local/bin/opam
 ```
+
+Now set up the opam switch needed to build tezos. (This assumes a fresh start. Move/remove ~/.opam if it exists already.)
+```
+opam init --bare
+opam switch create 4.06.1
+eval $(opam env)
+```
+
 Get the zeronet source code.
 ```
 git clone -b zeronet https://gitlab.com/tezos/tezos.git
 cd tezos
 ```
 
-Install packages manually (Instead of using `make build-deps`, which is not currently working. Thanks to @anarcode for the workaround.)
+Install OCaml dependencies and compile the tezos programs.
 ```
-opam install astring base biniou cmdliner cohttp cohttp-lwt cohttp-lwt-unix conduit conduit-lwt conduit-lwt-unix cppo_ocamlbuild cpuid cstruct cstruct-lwt ezjsonm fieldslib fmt hex ipaddr irmin js_of_ocaml js_of_ocaml-compiler jsonm logs lwt mtime nocrypto ocaml-migrate-parsetree ocb-stubblr ocp-ocamlres ocplib-endian ocplib-json-typed ppx_ast ppx_core ppx_deriving ppx_driver ppx_fields_conv ppx_metaquot ppx_optcomp ppx_sexp_conv ppx_tools_versioned ppx_type_conv stdio topkg uri uutf yojson base64 cppo easy-format magic-mime ocaml-compiler-libs ppx_derivers ppx_traverse_builtins re result sexplib stringext
-```
-
-Compile it.
-```
+make build-deps
 make
 ```
 
