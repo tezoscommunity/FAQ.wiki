@@ -38,10 +38,14 @@ git clone -b zeronet https://gitlab.com/tezos/tezos.git
 cd tezos
 ```
 
-Install OCaml dependencies. We do an additional `opam upgrade` to pick up an upsteam update to the ocplib-json-typed package. That upgrade might also update jbuilder.
+Install OCaml dependencies (and some system package dependencies too).
 ```
 make build-deps
-opam update && opam upgrade
+```
+
+Pin jbuilder so that any `opam upgrade` does not touch it. I'm not *sure* that this is essential. It seemed to help
+```
+opam pin add jbuilder 1.0+beta19
 ```
 
 Compile the binaries.
