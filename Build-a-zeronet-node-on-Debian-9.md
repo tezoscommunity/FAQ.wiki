@@ -25,7 +25,7 @@ sudo mv opam-2.0.0-rc-x86_64-linux /usr/local/bin/opam
 sudo chmod a+x /usr/local/bin/opam
 ```
 
-Now set up the opam switch needed to build tezos. (This assumes a fresh start. Move/remove ~/.opam if it exists already.)
+Now set up the opam switch needed to build tezos. (This assumes a fresh start. Move/remove the ~/.opam directory if it exists already.)
 ```
 opam init --bare
 opam switch create 4.06.1
