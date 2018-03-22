@@ -38,7 +38,7 @@ git clone -b zeronet https://gitlab.com/tezos/tezos.git
 cd tezos
 ```
 
-Install OCaml dependencies (and some system package dependencies too).
+Install OCaml dependencies (and some system package dependencies too). If prompted about installing the `depext` package, agree.
 ```
 make build-deps
 ```
