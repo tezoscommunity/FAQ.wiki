@@ -38,9 +38,14 @@ git clone -b zeronet https://gitlab.com/tezos/tezos.git
 cd tezos
 ```
 
-Install OCaml dependencies and compile the tezos programs.
+Install OCaml dependencies. We do an additional `opam upgrade` to pick up an upsteam update to the ocplib-json-typed package. That upgrade might also update jbuilder.
 ```
 make build-deps
+opam update && opam upgrade
+```
+
+Compile the binaries.
+```
 make
 ```
 
