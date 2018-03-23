@@ -63,4 +63,33 @@ Run the node. (I also like to run the node inside a `screen(1)` session (without
 nohup ./tezos-node run --rpc-addr :8732 --connections 10 &
 ```
 
+## Workarounds
+
+If the `make build-deps` step refuses to complete without error, sometimes it works to install the packages manually.
+
+```
+opam install astring base biniou cmdliner cohttp cohttp-lwt cohttp-lwt-unix conduit conduit-lwt conduit-lwt-unix cppo_ocamlbuild cpuid cstruct cstruct-lwt ezjsonm fieldslib fmt hex ipaddr irmin js_of_ocaml js_of_ocaml-compiler jsonm logs lwt mtime nocrypto ocaml-migrate-parsetree ocb-stubblr ocp-ocamlres ocplib-endian ocplib-json-typed ppx_ast ppx_core ppx_deriving ppx_driver ppx_fields_conv ppx_metaquot ppx_optcomp ppx_sexp_conv ppx_tools_versioned ppx_type_conv stdio topkg uri uutf yojson base64 cppo easy-format magic-mime ocaml-compiler-libs ppx_derivers ppx_traverse_builtins re result sexplib stringext
+```
+
+Sometimes it helps to remove the entire ~/.opam directory and start over again from the `opam init` step. Slow, but it gives a clean start for OPAM packages. Note that if you are building alphanet or other from the same user, this also wipes out the OPAM context for that work too.
+
+```
+rm -rf ~/.opam
+```
+
+The `make build-deps` step pins many packages to particular versions. If you want a clean start short of removing ~/.opam, you can remove all those pins:
+
+```
+opam pin list -s | xargs opam pin remove
+```
+
+To rebuild with the latest zeronet code you can move or remove the "tezos" directory and start again from the `git clone` step. As an alternative you can update in place as follows.
+
+```
+git fetch
+git reset --hard origin/zeronet
+git clean -dxf
+make build-deps
+make
+```
 
