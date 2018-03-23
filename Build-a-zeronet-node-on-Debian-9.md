@@ -23,6 +23,8 @@ Install debian packages needed to start building tezos binaries.  The actual bui
 sudo apt-get install -y patch unzip make gcc m4 git g++ aspcud
 ```
 
+(If you're on a Mac, you can start here. The only change you'd have to make is for you would change "linux" to "darwin" in the following wget command, and you should be good to go.)
+
 Install OPAM utility needed to build the OCaml code. (The 2.0.0~rc version of opam seems to work better than the stable default of 1.2.2, so we install that.)
 
 ```
@@ -98,4 +100,3 @@ git clean -dxf
 make build-deps
 make
 ```
-
