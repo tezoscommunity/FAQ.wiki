@@ -1,3 +1,9 @@
+## Notice
+
+These directions are for a quick build of a development and testing server, ideally on a throw-away VPS or the like. Nothing is done here to harden the security of the server. Since the tezos code is complex and communicating with potentially malicious peers, consider that anything on the server could be exposed or exploited.
+
+## Steps
+
 Login to new Debian 9 system and update its base packages.
 ```
 ssh root@192.155.xxx.xxx
