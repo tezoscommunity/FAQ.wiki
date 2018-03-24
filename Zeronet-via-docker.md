@@ -1,4 +1,4 @@
-Assuming you have docker installed already, running zeronet could be as easy as this (thanks to @tezos-blue on Matrix/Riot).
+If you have docker installed already, running zeronet could be as easy as this (thanks to @tezos-blue on Matrix/Riot).
 
 ```
 wget https://raw.githubusercontent.com/tezos/tezos/master/scripts/alphanet.sh
