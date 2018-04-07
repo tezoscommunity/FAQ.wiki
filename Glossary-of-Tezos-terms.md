@@ -33,6 +33,8 @@ Baking is the process where nodes in the network construct new blocks in the cha
 
 ### Roll
 
+### RPC
+
 ### Proof of stake
 
 ### Seed nonce revelation
