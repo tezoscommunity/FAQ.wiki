@@ -1,7 +1,11 @@
+### Account
+
 ### Alphanet
 
 ### Baking
 Baking is the process where nodes in the network construct new blocks in the chain. It's roughly the same as mining in other systems, but there is (almost) no proof-of-work involved. Rights to bake are granted ahead of time to baking nodes probabilistically in proportion to their stake (how much tez is delegated to them).
+
+### Balance
 
 ### Block
 
@@ -17,11 +21,17 @@ Baking is the process where nodes in the network construct new blocks in the cha
 
 ### Fitness
 
+### Hash
+
 ### Identity
+
+### Key
 
 ### Level
 
 ### Liquidity
+
+### Manager
 
 ### Michelson
 
@@ -29,16 +39,24 @@ Baking is the process where nodes in the network construct new blocks in the cha
 
 ### Origination
 
+### Protocol
+
 ### Riot (Matrix)
 
 ### Roll
 
 ### RPC
 
+### Program
+
 ### Proof of stake
 
 ### Seed nonce revelation
 
+### Storage
+
 ### Transaction
+
+### Wallet
 
 ### Zeronet
