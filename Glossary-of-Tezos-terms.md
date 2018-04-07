@@ -5,11 +5,21 @@ Baking is the process where nodes in the network construct new blocks in the cha
 
 ### Betanet
 
+### Contract
+
+### Delegation
+
 ### Endorsement
+
+### Faucet
+
+### Identity
 
 ### Liquidity
 
 ### Michelson
+
+### Riot (Matrix)
 
 ### Roll
 
