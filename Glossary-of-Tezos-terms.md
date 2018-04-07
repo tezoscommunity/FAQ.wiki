@@ -7,6 +7,10 @@ Baking is the process where nodes in the network construct new blocks in the cha
 
 ### Endorsement
 
+### Liquidity
+
+### Michelson
+
 ### Roll
 
 ### Proof of stake
