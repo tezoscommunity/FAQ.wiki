@@ -3,6 +3,8 @@
 ### Baking
 Baking is the process where nodes in the network construct new blocks in the chain. It's roughly the same as mining in other systems, but there is (almost) no proof-of-work involved. Rights to bake are granted ahead of time to baking nodes probabilistically in proportion to their stake (how much tez is delegated to them).
 
+### Block
+
 ### Betanet
 
 ### Contract
@@ -13,7 +15,11 @@ Baking is the process where nodes in the network construct new blocks in the cha
 
 ### Faucet
 
+### Fitness
+
 ### Identity
+
+### Level
 
 ### Liquidity
 
