@@ -19,10 +19,18 @@ Baking is the process where nodes in the network construct new blocks in the cha
 
 ### Michelson
 
+### Operation
+
+### Origination
+
 ### Riot (Matrix)
 
 ### Roll
 
 ### Proof of stake
+
+### Seed nonce revelation
+
+### Transaction
 
 ### Zeronet
