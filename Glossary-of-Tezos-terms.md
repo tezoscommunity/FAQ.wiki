@@ -14,6 +14,8 @@ Baking is the process where nodes in the network construct new blocks in the cha
 
 ### Betanet
 
+### Client
+
 ### Contract
 
 ### Delegation
@@ -40,21 +42,23 @@ Baking is the process where nodes in the network construct new blocks in the cha
 
 ### Michelson
 
+### Node
+
 ### Operation
 
 ### Origination
 
+### Program
+
 ### Protocol
+
+### Proof of stake
 
 ### Riot (Matrix)
 
 ### Roll
 
 ### RPC
-
-### Program
-
-### Proof of stake
 
 ### Seed nonce revelation
 
