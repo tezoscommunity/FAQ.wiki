@@ -10,9 +10,15 @@ Baking is the process where nodes in the network construct new blocks in the cha
 
 ### Balance
 
+Every contract has a balance, the amount of tez that it owns. Unlike bitcoin, Tezos has no concept like UXTOs. Instead, Tezos maintains state for each contract including the contract's current balance.
+
 ### Block
 
+Tezos blocks follow the usual blockchain pattern of grouping sets of operations (transactions, contract originations, contract execution, endorsements, etc) into chunks that are added to the continuously growing blockchain.
+
 ### Betanet
+
+The betanet is a test network being planned as a stepping stone to deployment of the full Tezos mainnet. The Tezos Foundation says that transactions in the betanet will persist into the mainnet. Presumably, accounts in the betanet will be created as expected from the contributions made in the fundraiser.
 
 ### Client
 
