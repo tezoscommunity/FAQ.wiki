@@ -14,13 +14,15 @@ Every contract has a balance, the amount of tez that it owns. Unlike bitcoin, Te
 
 ### Block
 
-Tezos blocks follow the usual blockchain pattern of grouping sets of operations (transactions, contract originations, contract execution, endorsements, etc) into chunks that are added to the continuously growing blockchain.
+Tezos blocks follow the usual blockchain pattern of grouping sets of operations (transactions, contract originations, contract execution, endorsements, etc) into chunks that are added to the continuously growing blockchain. Each block cryptographically signed by its baker and refers to its predecessor in the blockchain.
 
 ### Betanet
 
 The betanet is a test network being planned as a stepping stone to deployment of the full Tezos mainnet. The Tezos Foundation says that transactions in the betanet will persist into the mainnet. Presumably, accounts in the betanet will be created as expected from the contributions made in the fundraiser.
 
 ### Client
+
+Client is the general term for a Tezos application that interacts with the nodes. It may generate and manage keys; create and submit operations to the nodes; and query the data from the nodes. The standard Tezos core code includes a tezos-client command line application written in Ocaml and built alongside the core tezos-node program for the node. Custom clients can be developed in any language that provides the necessary cryptographic libraries. Clients communicate with nodes via the node's RPC interface.
 
 ### Contract
 
