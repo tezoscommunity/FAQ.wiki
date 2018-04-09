@@ -79,5 +79,13 @@ Path: http://127.0.0.1:8732/blocks/prevalidation/proto/context/contracts/TZ1bNXo
 HTTP status: 404 (Not Found)
 ```
 
+## How do I start baking in the zeronet?
+
+```
+./tezos-client transfer 10000 from my_account to my_identity
+./tezos-client register key my_identity as delegate
+./tezos-client set delegate for my_account to my_identity
+```
+
 # Disclaimer
 This document is a best effort but will certainly have mistakes. Use at your own risk. The authors disavow any liability for damages resulting from relying on the information here. Corrections and additions to this document are most welcome.
