@@ -91,6 +91,8 @@ The `make build-deps` step pins many packages to particular versions. If you wan
 opam pin list -s | xargs opam pin remove
 ```
 
+## Rebuilding
+
 To rebuild with the latest zeronet code you can move or remove the "tezos" directory and start again from the `git clone` step. As an alternative you can update in place as follows.
 
 ```
