@@ -87,7 +87,22 @@ See http://doc.tzalpha.net/introduction/zeronet.html. Visit https://faucet.tzalp
 ./tezos-client activate account my_account1 with ~/tzXXXX.json`
 ``` 
 
-This creates an identity account with a balance. But this kind of identity has an "implicit contract" and so cannot delegate or be a delegate; so we need to create another identity and send it some funds to use for bonding.
+This creates an identity account with a balance. It can delegate to itself, but cannot delegate elsewhere. We'll make this the baking identity.
+
+```
+./tezos-client register key my_account1 as delegate
+```
+
+Download again from the faucet site, this time getting tzYYYY.json. Create a new account from that
+```
+./tezos-client activate account my_account2 with ~/tzYYYY.json`
+```
+
+Accounts created this way via `activate account` have an "implicit contract" [?] and cannot delegate elsewhere. So we need to create yet another account, transfer the my_account2 funds to it, and then delegate from that third account to our baking identity.
+
+```
+./tezos-client originate account my_account3 for my_account2 transferring $balance from my_account2 --fee 0 --delegate my_account1 --delegatable
+```
 
 ## Workarounds
 
