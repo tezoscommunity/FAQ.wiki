@@ -71,6 +71,14 @@ Run the node. (I also like to run the node inside a `screen(1)` session (without
 nohup ./tezos-node run --rpc-addr :8732 --connections 10 &
 ```
 
+The node will take a while to sync, bringing in the blockchain data from the peers. To see its progress you can run the following command which shows the head block known so far:
+
+```
+./tezos-client rpc call /blocks/head with '{}'
+```
+
+Look for the `timestamp` value in the output from that. When that value gets to within a minute or so of the current date and time then your node is synced.
+
 ## Workarounds
 
 If the `make build-deps` step refuses to complete without error, sometimes it works to install the packages manually.
