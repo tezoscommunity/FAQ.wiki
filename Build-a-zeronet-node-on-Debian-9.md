@@ -84,7 +84,7 @@ Look for the `timestamp` value in the output from that. When that value gets to 
 See http://doc.tzalpha.net/introduction/zeronet.html. Visit https://faucet.tzalpha.net/ and download a tzXXXX.json file (for some long `XXXX` hash). Send that file to the tezos server. Create an identity from it:
 
 ```
-./tezos-client activate account my_account1 with ~/tzXXXX.json`
+./tezos-client activate account my_account1 with ~/tzXXXX.json
 ``` 
 
 This creates an identity account with a balance. It can delegate to itself, but cannot delegate elsewhere. We'll make this the baking identity.
@@ -95,7 +95,7 @@ This creates an identity account with a balance. It can delegate to itself, but 
 
 Download again from the faucet site, this time getting tzYYYY.json. Create a new account from that
 ```
-./tezos-client activate account my_account2 with ~/tzYYYY.json`
+./tezos-client activate account my_account2 with ~/tzYYYY.json
 ```
 
 Accounts created this way via `activate account` have an "implicit contract" [?] and cannot delegate elsewhere. So we need to create yet another account, transfer the my_account2 funds to it, and then delegate from that third account to our baking identity.
