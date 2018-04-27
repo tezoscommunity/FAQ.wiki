@@ -79,6 +79,16 @@ The node will take a while to sync, bringing in the blockchain data from the pee
 
 Look for the `timestamp` value in the output from that. When that value gets to within a minute or so of the current date and time then your node is synced.
 
+## Baking in zeronet
+
+See http://doc.tzalpha.net/introduction/zeronet.html. Visit https://faucet.tzalpha.net/ and download a tzXXXX.json file (for some long `XXXX` hash). Send that file to the tezos server. Create an identity from it:
+
+```
+./tezos-client activate account my_account1 with ~/tzXXXX.json`
+``` 
+
+This creates an identity account with a balance. But this kind of identity has an "implicit contract" and so cannot delegate or be a delegate; so we need to create another identity and send it some funds to use for bonding.
+
 ## Workarounds
 
 If the `make build-deps` step refuses to complete without error, sometimes it works to install the packages manually.
