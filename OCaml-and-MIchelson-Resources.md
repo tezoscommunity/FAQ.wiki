@@ -15,6 +15,7 @@
 
 ## Tezos
 * [Tezos Developer Resources](http://doc.tzalpha.net/index.html)
+* [Getting Started with Tezos](https://martin.pospech.cz/post/getting_started_with_tezos/)
 
 ## Michelson
 * [The Michelson Language](https://www.michelson-lang.com/) - [(Older pdf version)](https://www.tezos.com/static/papers/language.pdf)
