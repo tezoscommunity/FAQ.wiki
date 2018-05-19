@@ -40,7 +40,7 @@ See https://docs.docker.com/install/linux/docker-ce/debian/
 
     $sudo apt-get update
 
-    $sudo apt-get install docker-ce
+    $sudo apt-get install docker-ce docker-compose
 
     $sudo docker run hello-world
 
