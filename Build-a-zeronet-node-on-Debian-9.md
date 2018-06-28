@@ -23,22 +23,15 @@ Install debian packages needed to start building tezos binaries.  The actual bui
 sudo apt-get install -y patch unzip make gcc m4 git g++ aspcud
 ```
 
-(If you're on a Mac, you can start here. The only change you'd have to make is to change "linux" to "darwin" in the following wget command, and you should be good to go.)
+(If you're on a Mac, you can start here.)
 
-Install OPAM utility needed to build the OCaml code. (The 2.0.0~rc version of opam seems to work better than the stable default of 1.2.2, so we install that.)
+Install OPAM utility needed to build the OCaml code. As of 2018-06-26, version 2.0.0~rc3 of opam is required. See https://opam.ocaml.org/blog/opam-2-0-0-rc3/ for alternative installation steps.
 
 ```
-wget https://github.com/ocaml/opam/releases/download/2.0.0-rc/opam-2.0.0-rc-x86_64-linux
-sudo mv opam-2.0.0-rc-x86_64-linux /usr/local/bin/opam
-sudo chmod a+x /usr/local/bin/opam
+sh <(curl -sL https://raw.githubusercontent.com/ocaml/opam/master/shell/install.sh)
 ```
 
-Now set up the opam switch needed to build tezos. (This assumes a fresh start. Move/remove the ~/.opam directory if it exists already.)
-```
-opam init --bare
-opam switch create 4.06.1
-eval $(opam env)
-```
+(As of 2018-06-26, the `make build-deps` step below builds a local opam environment within the build directory, so we no longer need to initialize ~/.opam or set up a switch as we did before.)
 
 Get the zeronet source code.
 ```
@@ -49,11 +42,6 @@ cd tezos
 Install OCaml dependencies (and some system package dependencies too). If prompted about installing the `depext` package, agree. If this fails, see the Workaround section below.
 ```
 make build-deps
-```
-
-Pin jbuilder so that any `opam upgrade` does not touch it. I'm not *sure* that this is essential. It seemed to help
-```
-opam pin add jbuilder 1.0+beta19
 ```
 
 Compile the binaries.
@@ -74,7 +62,7 @@ nohup ./tezos-node run --rpc-addr :8732 --connections 10 &
 The node will take a while to sync, bringing in the blockchain data from the peers. To see its progress you can run the following command which shows the head block known so far:
 
 ```
-./tezos-client rpc call /blocks/head with '{}'
+./tezos-client rpc get /chains/main/blocks/head
 ```
 
 Look for the `timestamp` value in the output from that. When that value gets to within a minute or so of the current date and time then your node is synced.
