@@ -42,6 +42,13 @@ sudo mv opam-2.0.0-rc3-x86_64-linux /usr/local/bin/opam
 sudo chmod a+x /usr/local/bin/opam
 ```
 
+Now that opam is installed, initialize it.  When the following runs, allow it to update your .profile and, if asked, also allow to "add a hook to opam's init scripts". The init step will take quite a while to complete.
+
+```
+opam init
+eval $(opam env)
+```
+
 (As of 2018-06-26, the `make build-deps` step below builds a local opam environment within the build directory, so we no longer need to initialize ~/.opam or set up a switch as we did before.)
 
 Get the zeronet source code.
