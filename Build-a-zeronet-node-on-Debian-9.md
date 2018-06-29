@@ -49,7 +49,7 @@ opam init
 eval $(opam env)
 ```
 
-(As of 2018-06-26, the `make build-deps` step below builds a local opam environment within the build directory, so we no longer need to initialize ~/.opam or set up a switch as we did before.)
+(As of 2018-06-26, the `make build-deps` step below builds a local opam environment within the build directory, so we no longer need to set up a switch as we did before.)
 
 Get the zeronet source code.
 ```
