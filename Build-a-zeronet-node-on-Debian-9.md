@@ -19,6 +19,9 @@ su - tezos
 ```
 
 Install debian packages needed to start building tezos binaries.  The actual build scripts will install more packages.
+
+(Note: `bubblewrap` is a recent addition to the list of packages.)
+
 ```
 sudo apt-get install -y patch unzip make gcc m4 git g++ aspcud bubblewrap
 ```
@@ -27,8 +30,16 @@ sudo apt-get install -y patch unzip make gcc m4 git g++ aspcud bubblewrap
 
 Install OPAM utility needed to build the OCaml code. As of 2018-06-26, version 2.0.0~rc3 of opam is required. See https://opam.ocaml.org/blog/opam-2-0-0-rc3/ for alternative installation steps.
 
+### Opam installation method 1:
 ```
 sh <(curl -sL https://raw.githubusercontent.com/ocaml/opam/master/shell/install.sh)
+```
+
+### Opam installation method 2:
+```
+wget https://github.com/ocaml/opam/releases/download/2.0.0-rc3/opam-2.0.0-rc3-x86_64-linux
+sudo mv opam-2.0.0-rc3-x86_64-linux /usr/local/bin/opam
+sudo chmod a+x /usr/local/bin/opam
 ```
 
 (As of 2018-06-26, the `make build-deps` step below builds a local opam environment within the build directory, so we no longer need to initialize ~/.opam or set up a switch as we did before.)
