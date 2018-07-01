@@ -56,6 +56,8 @@ Client is the general term for a Tezos application that interacts with the nodes
 
 ### Origination
 
+### Peer
+
 ### pk
 
 See public key.
@@ -83,6 +85,10 @@ See public key hash.
 ### Seed nonce revelation
 
 ### Storage
+
+### Tez
+
+Tez are the native tezos tokens, as allocated by the fundraiser and earned by baking and endorsing. The symbol XTZ means the same thing, as does the ꜩ glyph when accompanying a number.
 
 ### Transaction
 
