@@ -21,7 +21,7 @@ su - tezos
 Install debian packages needed to start building tezos binaries.  The actual build scripts will install more packages.
 
 ```
-sudo apt-get install -y patch unzip make gcc m4 git g++ aspcud bubblewrap
+sudo apt-get install -y patch unzip make gcc m4 git g++ aspcud bubblewrap curl
 ```
 
 (If you're on a Mac, you can start here.)
