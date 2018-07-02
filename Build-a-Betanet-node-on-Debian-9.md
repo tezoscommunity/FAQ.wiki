@@ -123,6 +123,7 @@ To rebuild with the latest beta code you can move or remove the "tezos" director
 git fetch
 git reset --hard origin/betanet
 git clean -dxf
+eval $(opam env)
 make build-deps
 make
 ```
