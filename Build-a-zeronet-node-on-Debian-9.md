@@ -72,9 +72,10 @@ Configure the node identity.
 ./tezos-node identity generate 24.
 ```
 
-Run the node. (I also like to run the node inside a `screen(1)` session (without `nohup` or `&`) so that the process persists in the foreground and I can detach and come back to it later in another ssh session.)
+Run the node. (I also like to run the node inside a `screen(1)` session (without `nohup` or `&`) so that the process persists in the foreground and I can detach and come back to it later in another ssh session.)\
+[2018-07-02: Updated rpc address to allow for local access only.]
 ```
-nohup ./tezos-node run --rpc-addr :8732 --connections 10 &
+nohup ./tezos-node run --rpc-addr 127.0.0.1:8732 --connections 10 &
 ```
 
 The node will take a while to sync, bringing in the blockchain data from the peers. To see its progress you can run the following command which shows the head block known so far:
