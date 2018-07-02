@@ -1,0 +1,128 @@
+## Notice
+
+These directions are for a quick build of a betanet server. Nothing is done here to harden the security of the server. Since the tezos code is complex and communicating with potentially malicious peers, consider that anything on the server could be exposed or exploited.
+
+## Steps
+
+Login to new Debian 9 system and update its base packages.
+```
+ssh root@192.155.xxx.xxx
+apt-get update
+apt-get upgrade -y
+```
+
+Create a user account for building and running tezos.
+```
+adduser tezos
+adduser tezos sudo
+su - tezos
+```
+
+Install debian packages needed to start building tezos binaries.  The actual build scripts will install more packages.
+
+```
+sudo apt-get install -y patch unzip make gcc m4 git g++ aspcud bubblewrap
+```
+
+(If you're on a Mac, you can start here.)
+
+Install OPAM utility needed to build the OCaml code. Version 2.0.0~rc3 of opam is required. See https://opam.ocaml.org/blog/opam-2-0-0-rc3/ for alternative installation steps.
+
+### Opam installation method 1:
+```
+sh <(curl -sL https://raw.githubusercontent.com/ocaml/opam/master/shell/install.sh)
+```
+
+### Opam installation method 2:
+```
+wget https://github.com/ocaml/opam/releases/download/2.0.0-rc3/opam-2.0.0-rc3-x86_64-linux
+sudo mv opam-2.0.0-rc3-x86_64-linux /usr/local/bin/opam
+sudo chmod a+x /usr/local/bin/opam
+```
+
+Now that opam is installed, initialize it.  When the following runs, allow it to update your .profile and, if asked, also allow to "add a hook to opam's init scripts". The init step will take quite a while to complete.
+
+```
+opam init
+eval $(opam env)
+```
+
+Note that the `make build-deps` step below builds a local opam environment within the build directory, so we no longer need to set up a switch as we did before.
+
+Get the betanet source code.
+```
+git clone -b betanet https://gitlab.com/tezos/tezos.git
+cd tezos
+```
+
+Install OCaml dependencies (and some system package dependencies too). If prompted about installing the `depext` package, agree. If this fails, see the Workaround section below.
+```
+make build-deps
+```
+
+Compile the binaries.
+```
+make
+```
+
+Configure the node identity. In the betanet the "difficulty" used in generating the node identity must be at least 26. That is default now in the `identity generate` command.
+
+```
+./tezos-node identity generate
+```
+
+Run the node. (I also like to run the node inside a `screen(1)` session (without `nohup` or `&`) so that the process persists in the foreground and I can detach and come back to it later in another ssh session.)\
+
+```
+nohup ./tezos-node run --rpc-addr 127.0.0.1:8732 --connections 10 &
+```
+
+The node will take a while to sync, bringing in the blockchain data from the peers. To see its progress you can run the following command which shows the head block known so far:
+
+```
+./tezos-client rpc get /chains/main/blocks/head
+```
+
+Look for the `timestamp` value in the output from that. When that value gets to within a minute or so of the current date and time then your node is synced.
+
+## Baking in betanet
+
+[TBD: this section is incomplete]
+
+See http://doc.tzalpha.net/introduction/zeronet.html.
+
+## Workarounds when things won't build
+
+Change (cd) to build directory, ~/tezos per these notes, and run `eval $(opam env)` from there. Then try again.
+
+After doing `eval $(opam env)`, do `opam update && opam upgrade`. Then try again.
+
+Sometimes it helps to remove the entire ~/.opam directory and start over again from the `opam init` step. Slow, but it gives a clean start for OPAM packages. Note that if you are building alphanet or other from the same user, this also wipes out the OPAM context for that work too.
+
+```
+rm -rf ~/.opam
+```
+
+The `make build-deps` step pins many packages to particular versions. If you want a clean start short of removing ~/.opam, you can remove all those pins:
+
+```
+opam pin list -s | xargs opam pin remove
+```
+
+If you encounter an error about the opam depext plugin not being installed, you can install it manually and try again:
+
+```
+opam install depext
+```
+
+## Rebuilding
+
+To rebuild with the latest beta code you can move or remove the "tezos" directory and start again from the `git clone` step. As an alternative you can update in place as follows.
+
+```
+git fetch
+git reset --hard origin/betanet
+git clean -dxf
+make build-deps
+make
+```
