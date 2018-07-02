@@ -67,9 +67,10 @@ Compile the binaries.
 make
 ```
 
-Configure the node identity.
+Configure the node identity.\
+[2018-07-02: In the betanet the "difficulty" used in generating the node identity must be at least 26. That is default now in the `identity generate` command.]
 ```
-./tezos-node identity generate 24.
+./tezos-node identity generate
 ```
 
 Run the node. (I also like to run the node inside a `screen(1)` session (without `nohup` or `&`) so that the process persists in the foreground and I can detach and come back to it later in another ssh session.)\
