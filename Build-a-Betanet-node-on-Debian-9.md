@@ -83,7 +83,7 @@ The node will take a while to sync, bringing in the blockchain data from the pee
 ./tezos-client rpc get /chains/main/blocks/head
 ```
 
-Look for the `timestamp` value in the output from that. When that value gets to within a minute or so of the current date and time then your node is synced.
+Look for the `timestamp` value in the output from that. When that value gets to within a minute or so of the current date and time then your node is synced. The expected network/chain_id value is `NetXdQprcVkpaWU`.
 
 ## To activate a donation account
 
