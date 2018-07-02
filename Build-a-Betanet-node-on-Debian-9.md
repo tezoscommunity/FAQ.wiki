@@ -85,6 +85,23 @@ The node will take a while to sync, bringing in the blockchain data from the pee
 
 Look for the `timestamp` value in the output from that. When that value gets to within a minute or so of the current date and time then your node is synced.
 
+## To activate a donation account
+
+```
+./tezos-client add address my_account <public key hash from donation PDF>
+./tezos-client activate fundraiser account my_account with <activation key from verification site>
+```
+
+The `my_account` name/alias above is arbitrary, but conventional.
+
+Note: you can also import your private key info, but that is not necessary in order to claim the donation account: 
+
+```
+./tezos-client import fundraiser secret key my_account
+```
+
+Also: if your goal is only to activate your Tezos account and claim the tez from the fundraiser, it’s much easier to just use stephenandrews online utility at https://stephenandrews.github.io/activatez/ .
+
 ## Baking in betanet
 
 [TBD: this section is incomplete]
@@ -127,3 +144,16 @@ eval $(opam env)
 make build-deps
 make
 ```
+
+## References
+
+Baking info: https://gist.github.com/dakk/bdf6efe42ae920acc660b20080a506dd 
+
+Docker images: https://hub.docker.com/r/tezos/tezos/tags/
+
+Docker script: https://gitlab.com/tezos/tezos/raw/betanet/scripts/alphanet.sh
+Copy to betanet.sh and run as usual.
+
+Korean version : https://blog.naver.com/justmustone/221310459511 
+
+Korean version : Raspberry Pi 3 https://blog.naver.com/justmustone/221310583691 
