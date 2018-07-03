@@ -110,7 +110,7 @@ See http://doc.tzalpha.net/introduction/zeronet.html.
 
 ## Workarounds when things won't build
 
-Change (cd) to build directory, ~/tezos per these notes, and run `eval $(opam env)` from there. Then try again.
+In the top code directory, ~/tezos, run `eval $(opam env)`. Then try again.
 
 After doing `eval $(opam env)`, do `opam update && opam upgrade`. Then try again.
 
