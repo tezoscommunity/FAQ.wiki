@@ -65,10 +65,10 @@ Compile the binaries.
 make
 ```
 
-Configure the node identity. In the betanet the "difficulty" used in generating the node identity must be at least 26. That is default now in the `identity generate` command.
+Configure the node identity. In the betanet the "difficulty" used in generating the node identity must be at least 26. That is the default now in the `identity generate` command.
 
 ```
-./tezos-node identity generate
+./tezos-node identity generate 26.
 ```
 
 Run the node. (I also like to run the node inside a `screen(1)` session (without `nohup` or `&`) so that the process persists in the foreground and I can detach and come back to it later in another ssh session.)\
@@ -108,7 +108,7 @@ Also: if your goal is only to activate your Tezos account and claim the tez from
 
 See http://doc.tzalpha.net/introduction/zeronet.html.
 
-## Workarounds when things won't build
+## Workarounds when things won't build or run
 
 In the top code directory, ~/tezos, run `eval $(opam env)`. Then try again.
 
@@ -130,6 +130,12 @@ If you encounter an error about the opam depext plugin not being installed, you 
 
 ```
 opam install depext
+```
+
+If you get 0 connections, verify that your node identity was built with sufficient difficulty:
+
+```
+./tezos-node identity check
 ```
 
 ## Rebuilding
