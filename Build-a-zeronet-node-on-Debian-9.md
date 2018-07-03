@@ -1,5 +1,7 @@
 ## Notice
 
+[If you want to build for **Betanet**, you can skip this and go to [Build a Betanet node on Debian 9](https://github.com/tezoscommunity/FAQ/wiki/Build-a-Betanet-node-on-Debian-9).]
+
 These directions are for a quick build of a development and testing server, ideally on a throw-away VPS or the like. Nothing is done here to harden the security of the server. Since the tezos code is complex and communicating with potentially malicious peers, consider that anything on the server could be exposed or exploited.
 
 ## Steps
