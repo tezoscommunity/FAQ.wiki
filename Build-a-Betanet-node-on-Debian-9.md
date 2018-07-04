@@ -163,3 +163,6 @@ Copy to betanet.sh and run as usual.
 Korean version : https://blog.naver.com/justmustone/221310459511 
 
 Korean version : Raspberry Pi 3 https://blog.naver.com/justmustone/221310583691 
+
+## About
+Written by @fredcy with help from the [tech chat room](https://riot.im/app/#/room/#freenode_#tezos:matrix.org) and others.
