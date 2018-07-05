@@ -60,8 +60,9 @@ Install OCaml dependencies (and some system package dependencies too). If prompt
 make build-deps
 ```
 
-Compile the binaries.
+Compile the binaries. Since the build-deps step above created an _opam directory with an opam switch for tezos, update the environment again before compiling to be sure we've got the right opam configuration.
 ```
+eval $(opam env)
 make
 ```
 
