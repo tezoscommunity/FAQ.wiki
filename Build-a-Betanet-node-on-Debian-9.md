@@ -55,7 +55,7 @@ git clone -b betanet https://gitlab.com/tezos/tezos.git
 cd tezos
 ```
 
-Install OCaml dependencies (and some system package dependencies too). If prompted about installing the `depext` package, agree. If this fails, see the Workaround section below.
+Install OCaml dependencies (and some system package dependencies too). If prompted about installing the `depext` package, agree. If this fails, see the Workaround section below. An error message about "No repository tezos found" is normal when running this step for the first time; you can ignore that error.
 ```
 make build-deps
 ```
