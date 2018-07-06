@@ -38,6 +38,9 @@ sudo apt-get install -y patch unzip make gcc m4 git g++ aspcud bubblewrap curl
 Install OPAM utility needed to build the OCaml code. Version 2.0.0~rc3 of opam is required. See https://opam.ocaml.org/blog/opam-2-0-0-rc3/ for alternative installation steps.
 
 ### Opam installation method 1:
+
+If asked, just accept the default of installing to /usr/local/bin.
+
 ```
 sh <(curl -sL https://raw.githubusercontent.com/ocaml/opam/master/shell/install.sh)
 ```
