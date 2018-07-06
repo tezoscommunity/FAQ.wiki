@@ -20,10 +20,11 @@ adduser tezos sudo
 su - tezos
 ```
 
-If you are on Ubuntu 16, do this to be able to install bubblewrap. Everyone else, ignore this.
+If you are on Ubuntu 16, do this to be able to install bubblewrap and latest version of git. Everyone else, ignore this.
 
 ```
 sudo add-apt-repository ppa:ansible/bubblewrap
+sudo add-apt-repository ppa:git-core/ppa
 sudo apt-get update
 ```
 
