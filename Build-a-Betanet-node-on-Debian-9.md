@@ -20,6 +20,13 @@ adduser tezos sudo
 su - tezos
 ```
 
+If you are on Ubuntu 16, do this to be able to install bubblewrap. Everyone else, ignore this.
+
+```
+sudo add-apt-repository ppa:ansible/bubblewrap
+sudo apt-get update
+```
+
 Install debian packages needed to start building tezos binaries.  The actual build scripts will install more packages.
 
 ```
