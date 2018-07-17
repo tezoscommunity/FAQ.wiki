@@ -86,6 +86,11 @@ HTTP status: 404 (Not Found)
 ./tezos-client register key my_identity as delegate
 ./tezos-client set delegate for my_account to my_identity
 ```
+## In the betanet, how do I silence the banner message produced by tezos-client?
+```
+export TEZOS_CLIENT_UNSAFE_DISABLE_DISCLAIMER=Y
+```
+After putting the above in the shell environment you should no longer see the message starting with "This is NOT the Tezos Mainnet" in the tezos-client output.
 
 # Disclaimer
 This document is a best effort but will certainly have mistakes. Use at your own risk. The authors disavow any liability for damages resulting from relying on the information here. Corrections and additions to this document are most welcome.
