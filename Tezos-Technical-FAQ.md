@@ -92,5 +92,11 @@ export TEZOS_CLIENT_UNSAFE_DISABLE_DISCLAIMER=Y
 ```
 After putting the above in the shell environment you should no longer see the message starting with "This is NOT the Tezos Mainnet" in the tezos-client output.
 
+## What is the difference between *implicit* and *originated* accounts?
+
+In Tezos there are two kinds of contracts: implicit and originated accounts. Originated accounts can have Michelson code, in which case they are also called contracts.
+Implicit accounts cannot have a delegate. In order to delegate funds, they need to be transfer to an originated account beforehand, and a delegate must be set. Implicit accounts only can be registered as delegates and actually bake. Funds in implicit accounts which are not registered as delegates do not participate in baking.
+Once registered, an implicit account can participate in baking for its own balance plus the balance of originated accounts and contracts that are delegated to it. [credit: @bitnull0]
+
 # Disclaimer
 This document is a best effort but will certainly have mistakes. Use at your own risk. The authors disavow any liability for damages resulting from relying on the information here. Corrections and additions to this document are most welcome.
