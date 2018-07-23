@@ -40,6 +40,8 @@ Client is the general term for a Tezos application that interacts with the nodes
 
 ### Identity
 
+### Implicit contract
+
 ### Key
 
 ### Level
@@ -53,6 +55,8 @@ Client is the general term for a Tezos application that interacts with the nodes
 ### Node
 
 ### Operation
+
+### Originated contract
 
 ### Origination
 
