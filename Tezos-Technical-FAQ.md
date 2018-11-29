@@ -98,5 +98,15 @@ In Tezos there are two kinds of contracts: implicit and originated accounts. Ori
 Implicit accounts cannot have a delegate. In order to delegate funds, they need to be transfer to an originated account beforehand, and a delegate must be set. Implicit accounts only can be registered as delegates and actually bake. Funds in implicit accounts which are not registered as delegates do not participate in baking.
 Once registered, an implicit account can participate in baking for its own balance plus the balance of originated accounts and contracts that are delegated to it. [credit: @bitnull0]
 
+## How can I remove the timestamps from tezos-node output?
+
+When managing tezos-node via systemd the logger facility adds its own timestamp in addition to the timestamp that tezos-node includes with each output message. Once way to avoid the double timestamps is to remove them from tezos-node by changing its template for log messages by adding the following to ~/.tezos-node/config.json at the top level:
+
+```
+  "log": { "template": "$(section): $(message)" },
+```
+
+The default template is "$(date) - $(section): $(message)".
+
 # Disclaimer
 This document is a best effort but will certainly have mistakes. Use at your own risk. The authors disavow any liability for damages resulting from relying on the information here. Corrections and additions to this document are most welcome.
