@@ -1,4 +1,4 @@
-This content is now at https://github.com/tezoscommunity/FAQ/blob/master/Compile_Betanet.md
+This content is now at https://github.com/tezoscommunity/FAQ/blob/master/Compile_Mainnet.md
 
 The build notes actually cover **Debian 9**, **Ubuntu 16 and 18**, and **MacOS 10.13**.
 
